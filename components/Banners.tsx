@@ -9,6 +9,10 @@ import "swiper/css/pagination";
 import { ChevronRight } from "./Icons";
 
 const ART = "absolute inset-0 -z-10 size-full transition-transform duration-500 ease-in-out group-hover:scale-104";
+/* Narrow banners (two-up on tablets): keep the art at full height and slide it
+   partly off the right edge so it never sits under the copy. */
+const NARROW = "@max-[440px]:inset-auto @max-[440px]:top-0 @max-[440px]:-right-[30%] @max-[440px]:h-full @max-[440px]:w-auto @max-[440px]:max-w-none";
+
 /** Banner artwork (copy is live text on top). Anchored right so the art clears the copy. */
 function BannerArt({ src, priority }: { src: string; priority?: boolean }) {
   return (
@@ -19,7 +23,7 @@ function BannerArt({ src, priority }: { src: string; priority?: boolean }) {
       aria-hidden
       decoding="async"
       fetchPriority={priority ? "high" : "auto"}
-      className={cn(ART, "object-cover object-right")}
+      className={cn(ART, "object-cover object-right", NARROW)}
     />
   );
 }

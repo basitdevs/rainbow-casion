@@ -67,7 +67,7 @@ function Accordion({ icon, title, open, onToggle, children }: { icon: ReactNode;
         {/* same quick light sweep as the menu button, softer for the wider bar */}
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-y-0 left-0 w-28 bg-linear-to-r from-transparent via-white/[0.14] to-transparent opacity-0 group-hover:animate-shine-wide collapsed:hidden"
+          className="pointer-events-none absolute inset-y-0 left-0 w-28 bg-linear-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover:animate-shine-wide collapsed:hidden"
         />
         <span className="grid w-[22px] flex-none place-items-center transition-colors duration-200 collapsed:w-auto collapsed:text-icon collapsed:group-hover:text-white">
           {icon}
