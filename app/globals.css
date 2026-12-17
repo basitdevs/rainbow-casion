@@ -1,0 +1,322 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design tokens – sampled from the reference screenshot (1920px, DPR 1).
+   Every token becomes a Tailwind utility: bg-side, text-ink-3, border-line…
+   ========================================================================== */
+@theme {
+  --font-sans: var(--font-montserrat), "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-pacifico), cursive;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* surfaces */
+  --color-page: #0f1328;
+  --color-top: #191e39;
+  --color-side: #1b213c;
+  --color-line: #242843;
+  --color-line-2: #1b1f33;
+  --color-line-3: #272c46;
+  --color-edge: #252b46;
+  --color-panel: #1b203c;
+  --color-panel-border: #272b46;
+  --color-panel-2: #283152;
+  --color-panel-2-border: #333c5b;
+  --color-panel-2-hover: #323c62;
+  --color-panel-3: #29304e;
+  --color-panel-3-hover: #2f375a;
+  --color-panel-3-border: #373e60;
+  --color-panel-4: #242c49;
+  --color-chev: #39405d;
+  --color-chev-hover: #454d6e;
+  --color-chev-border: #555873;
+  --color-arrow: #292e52;
+  --color-arrow-hover: #363c68;
+  --color-tag: #222846;
+  --color-table: #191f3b;
+  --color-row: #272c4e;
+  --color-row-hover: #2b3155;
+  --color-row-border: #3a4164;
+  --color-btn-border: #3a3f57;
+  --color-seo: #1a1e33;
+  --color-seo-border: #292d42;
+  --color-footer: #151b33;
+  --color-footer-top: #21273d;
+  --color-footer-line: #2a304e;
+  --color-badge: #1d233e;
+  --color-badge-hover: #232a49;
+  --color-badge-border: #202540;
+  --color-social-border: #3b4058;
+  --color-tile: #283152;
+  --color-tile-hover: #323c62;
+  --color-live-tag: #293253;
+
+  /* brand */
+  --color-brand: #0c83e4;
+  --color-brand-2: #0b78d0;
+  --color-brand-hover: #1a86dd;
+  --color-accent: #5daaea;
+  --color-support: #0077db;
+  --color-support-hover: #1a8bec;
+
+  /* text */
+  --color-ink-2: #b5b4ce;
+  --color-ink-3: #8388a7;
+  --color-ink-4: #7179a5;
+  --color-ink-5: #5b628c;
+  --color-ink-sub: #c5c8dc;
+  --color-ink-race: #b7b7d2;
+  --color-ink-pool: #8d909e;
+  --color-ink-foot: #9e9db7;
+  --color-ink-link: #c8c6e0;
+  --color-ink-disabled: #323652;
+  --color-ink-arrow: #d0d2e4;
+  --color-icon: #7c7c96;
+  --color-icon-active: #8f93ad;
+
+  /* status */
+  --color-win: #7dd934;
+  --color-win-2: #4ade6c;
+  --color-advent: #13bd9a;
+  --color-raffle: #ffd23f;
+  --color-raffle-bg: #2e2f32;
+  --color-vip: #a26bff;
+  --color-race: #b6f05a;
+
+  /* motion */
+  --animate-twinkle: twinkle 2.8s ease-in-out infinite;
+  --animate-live-pulse: live-pulse 1.6s ease-in-out infinite;
+  --animate-win-in: win-in 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+  --animate-row-in: row-in 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  --animate-bolt: bolt 3.2s infinite;
+  --animate-fade-in: fade-in 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --animate-shine: shine 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  --animate-shine-wide: shine 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* layout breakpoints (measured) */
+  --breakpoint-tab: 700px;
+  --breakpoint-desk: 1100px;
+  --breakpoint-wide: 1280px;
+  --breakpoint-xwide: 1500px;
+
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 0.15;
+      transform: scale(0.6);
+    }
+    50% {
+      opacity: 0.9;
+      transform: scale(1.1);
+    }
+  }
+  @keyframes live-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgb(111 226 74 / 0.6);
+    }
+    50% {
+      box-shadow: 0 0 0 4px rgb(111 226 74 / 0);
+    }
+  }
+  @keyframes win-in {
+    from {
+      margin-left: -123px;
+      opacity: 0;
+    }
+    to {
+      margin-left: 0;
+      opacity: 1;
+    }
+  }
+  @keyframes row-in {
+    from {
+      height: 0;
+      margin-bottom: 0;
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+    to {
+      height: 62px;
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes bolt {
+    0%,
+    86%,
+    100% {
+      opacity: 0;
+    }
+    88%,
+    92% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 0.2;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  /* one quick diagonal light sweep that fades out as it leaves */
+  @keyframes shine {
+    0% {
+      transform: translateX(-200%) skewX(-22deg);
+      opacity: 0;
+    }
+    18% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(360%) skewX(-22deg);
+      opacity: 0;
+    }
+  }
+}
+
+/* `collapsed:` – applies inside the sidebar when it is collapsed on desktop */
+@custom-variant collapsed {
+  @media (width >= 1100px) {
+    &:where([data-collapsed="true"], [data-collapsed="true"] *) {
+      @slot;
+    }
+  }
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+@layer base {
+  html {
+    scrollbar-color: #2c3352 var(--color-page);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-page font-sans text-[14px] leading-[1.3] text-white antialiased;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid #2e97ee;
+    outline-offset: 2px;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2c3352;
+    border-radius: 8px;
+  }
+}
+
+/* ==========================================================================
+   Project utilities
+   ========================================================================== */
+
+/* 1460px content column, centred in the area right of the sidebar */
+@utility page-container {
+  width: min(1460px, calc(100% - 48px));
+  margin-inline: auto;
+  /* phones: 20px gutters on the 512px canvas */
+  @media (width < 700px) {
+    width: calc(100% - 40px);
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* banner art backgrounds */
+@utility bg-banner-cluster {
+  background:
+    radial-gradient(60% 80% at 80% 75%, rgb(70 190 255 / 0.85) 0%, transparent 70%),
+    radial-gradient(70% 90% at 15% 110%, rgb(50 150 240 / 0.7) 0%, transparent 70%),
+    linear-gradient(165deg, #0a2758 0%, #0e3f8c 45%, #1a74d8 80%, #2a98f5 100%);
+}
+@utility bg-banner-studio {
+  background:
+    radial-gradient(40% 60% at 92% 8%, rgb(150 170 205 / 0.45) 0%, transparent 70%),
+    radial-gradient(50% 70% at 60% 35%, rgb(90 150 230 / 0.3) 0%, transparent 70%),
+    linear-gradient(180deg, #082a5c 0%, #10498f 38%, #1a72cf 72%, #1f8deb 100%);
+}
+@utility bg-banner-fight {
+  background: radial-gradient(80% 110% at 50% 20%, #4cc6ff 0%, #1a7de8 45%, #0b3a9c 80%, #08245e 100%);
+}
+
+/* game card backgrounds (colours come from --c1 / --c2 on the card) */
+@utility bg-card-original {
+  background:
+    radial-gradient(90% 60% at 50% 22%, rgb(255 255 255 / 0.28), transparent 70%),
+    linear-gradient(170deg, var(--c1) 0%, var(--c2) 100%);
+}
+@utility bg-card-slot {
+  background: linear-gradient(165deg, var(--c1), var(--c2));
+}
+@utility bg-card-rays {
+  background:
+    radial-gradient(60% 45% at 50% 30%, rgb(255 255 255 / 0.3), transparent 70%),
+    repeating-conic-gradient(from 0deg at 50% 32%, rgb(255 255 255 / 0.06) 0 10deg, transparent 10deg 20deg);
+}
+
+/* ==========================================================================
+   Swiper theme. Swiper's stylesheet is unlayered, so these overrides must be
+   unlayered too (layered Tailwind utilities would lose to it).
+   ========================================================================== */
+.swiper.game-swiper,
+.swiper.banner-swiper {
+  /* room for the hover lift so cards are not clipped */
+  padding-top: 6px;
+  margin-top: -6px;
+}
+.swiper.game-swiper .swiper-slide {
+  height: auto;
+}
+/* phones: one banner per view, the swiper runs to the screen edge and the next
+   banner peeks in after a 20px gap (slidesPerView "auto" reads this width) */
+.banner-swiper .swiper-slide {
+  width: calc(100% - 40px);
+}
+.banner-swiper .swiper-pagination {
+  position: static;
+  margin-top: 12px;
+}
+@media (width < 700px) {
+  .banner-swiper .swiper-pagination {
+    display: none;
+  }
+}
+.banner-swiper .swiper-pagination-lock {
+  display: none;
+}
+.banner-swiper .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background: #3a4164;
+  opacity: 1;
+  transition:
+    width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.3s;
+}
+.banner-swiper .swiper-pagination-bullet-active {
+  width: 22px;
+  border-radius: 4px;
+  background: var(--color-brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
