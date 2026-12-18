@@ -551,3 +551,164 @@ export const OriginalGlyph = ({ name, size = 20, ...p }: P & { name: string }) =
   };
   return <svg {...base(size, p)}>{g[name] ?? g.dice}</svg>;
 };
+
+/* ==========================================================================
+   Logged-in top bar
+   ========================================================================== */
+
+export const BellIcon = ({ size = 26, ...p }: P) => (
+  <svg {...base(size, p)}>
+    <path
+      d="M12 2.4c-3.9 0-6.6 3-6.6 6.9v3.8c0 .9-.4 1.7-1 2.3l-.6.6c-.8.8-.2 2.1.9 2.1h14.6c1.1 0 1.7-1.3.9-2.1l-.6-.6c-.6-.6-1-1.4-1-2.3V9.3c0-3.9-2.7-6.9-6.6-6.9Z"
+      fill="#e8e5ff"
+    />
+    <path d="M9.2 19.3a2.9 2.9 0 0 0 5.6 0" stroke="#e8e5ff" strokeWidth="1.7" strokeLinecap="round" />
+  </svg>
+);
+
+export const UserIcon = ({ size = 18, ...p }: P) => (
+  <svg {...base(size, p)}>
+    <circle cx="12" cy="7" r="4.6" fill="currentColor" />
+    <path d="M3.4 21.4c0-4.3 3.4-7.6 7.6-7.6h2c4.2 0 7.6 3.3 7.6 7.6 0 .4-.3.6-.6.6H4c-.3 0-.6-.2-.6-.6Z" fill="currentColor" />
+  </svg>
+);
+
+/** Solid wallet with a clasp, used on the green Wallet button */
+export const WalletIcon = ({ size = 22, ...p }: P) => (
+  <svg {...base(size, p)}>
+    <path d="M5.2 3.6h12.6c1 0 1.7.6 1.9 1.5H5.4c-.7 0-1.2.4-1.4 1V5c0-.8.5-1.4 1.2-1.4Z" fill="currentColor" />
+    <path
+      d="M4 7.6c0-.6.5-1 1-1h14.4c.9 0 1.6.7 1.6 1.6v10.4c0 .9-.7 1.6-1.6 1.6H5.6c-.9 0-1.6-.7-1.6-1.6V7.6Z"
+      fill="currentColor"
+    />
+    <circle cx="16.8" cy="13.4" r="1.35" fill="#3bbf57" />
+  </svg>
+);
+
+/** Outline wallet for the "Wallet Settings" button */
+export const WalletOutlineIcon = ({ size = 22, ...p }: P) => (
+  <svg {...base(size, p)}>
+    <path
+      d="M17.5 7V5.6c0-.9-.7-1.6-1.6-1.6H5.6C4.2 4 3 5.2 3 6.6v10.8C3 18.8 4.2 20 5.6 20h12.8c.9 0 1.6-.7 1.6-1.6V8.6c0-.9-.7-1.6-1.6-1.6H5.4C4.1 7 3 6.4 3 6.4"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinejoin="round"
+    />
+    <path d="M20 11h-3.2a2 2 0 1 0 0 4H20" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+  </svg>
+);
+
+/** Gold ring with a rising arrow (deposit boost) */
+export const BoostIcon = ({ size = 34, ...p }: P) => (
+  <svg {...base(size, p)} viewBox="0 0 34 34">
+    <defs>
+      <linearGradient id="boost-arrow" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#ffd56a" />
+        <stop offset="1" stopColor="#f2a100" />
+      </linearGradient>
+    </defs>
+    <circle cx="17" cy="17" r="15.4" stroke="#ffb300" strokeWidth="2" />
+    <path d="M17 7.8 23.4 15h-3.7v10.6h-5.4V15h-3.7L17 7.8Z" fill="url(#boost-arrow)" />
+    <path d="M18.6 16.2v8.4M20.8 16.2v7.4" stroke="#fff4cf" strokeOpacity=".75" strokeWidth="1" />
+  </svg>
+);
+
+/** Green coin with a dollar sign (display currency) */
+export const UsdCoinIcon = ({ size = 21, ...p }: P) => (
+  <svg {...base(size, p)}>
+    <defs>
+      <linearGradient id="usd-coin" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#8ef03a" />
+        <stop offset="1" stopColor="#62c533" />
+      </linearGradient>
+    </defs>
+    <circle cx="12" cy="12" r="12" fill="url(#usd-coin)" />
+    <path
+      d="M12 4.6v14.8M15.2 8.6c-.4-1.1-1.6-1.8-3.2-1.8-1.9 0-3.2 1-3.2 2.4 0 3.4 6.6 1.7 6.6 5.3 0 1.5-1.4 2.6-3.4 2.6-1.8 0-3.1-.8-3.6-2.1"
+      stroke="#0e4d3a"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
+/* ---- profile menu glyphs (18px, white) ---- */
+
+export const SpadeIcon = ({ size = 18, ...p }: P) => (
+  <svg {...base(size, p)}>
+    <path
+      d="M12 2.5c-.4 0-.8.2-1.1.5C8.3 5.6 3.8 9 3.8 13a4.3 4.3 0 0 0 7 3.4c-.3 1.9-1 3.4-2.3 4.4-.3.3-.1.7.3.7h6.4c.4 0 .6-.4.3-.7-1.3-1-2-2.5-2.3-4.4a4.3 4.3 0 0 0 7-3.4c0-4-4.5-7.4-7.1-10a1.6 1.6 0 0 0-1.1-.5Z"
+      fill="currentColor"
+    />
+  </svg>
+);
+
+export const ReceiptIcon = ({ size = 18, ...p }: P) => (
+  <svg {...base(size, p)}>
+    <path
+      d="M4 4.6C4 3.7 4.7 3 5.6 3h12.8c.9 0 1.6.7 1.6 1.6v12.8c0 .9-.7 1.6-1.6 1.6H14l-2 2.4-2-2.4H5.6c-.9 0-1.6-.7-1.6-1.6V4.6Z"
+      fill="currentColor"
+    />
+    <path d="M7.6 8.4h8.8M7.6 12.6h6" stroke="#262c52" strokeWidth="2" strokeLinecap="round" />
+  </svg>
+);
+
+export const LinkIcon = ({ size = 18, ...p }: P) => (
+  <svg {...base(size, p)}>
+    <path
+      d="M10.4 13.6a4 4 0 0 0 5.7 0l3.2-3.2a4 4 0 0 0-5.7-5.7l-1.1 1.1M13.6 10.4a4 4 0 0 0-5.7 0l-3.2 3.2a4 4 0 0 0 5.7 5.7l1.1-1.1"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
+export const ShieldTickIcon = ({ size = 18, ...p }: P) => (
+  <svg {...base(size, p)}>
+    <path
+      d="M11.4 2.2 5 4.6c-.6.2-1 .8-1 1.5v4.9c0 4.9 3.3 8.9 7.6 10.8.3.1.6.1.8 0 4.3-1.9 7.6-5.9 7.6-10.8V6.1c0-.7-.4-1.3-1-1.5l-6.4-2.4a1.6 1.6 0 0 0-1.2 0Z"
+      fill="currentColor"
+    />
+    <path d="m8.6 12 2.4 2.4 4.6-4.8" stroke="#262c52" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+export const LockIcon = ({ size = 18, ...p }: P) => (
+  <svg {...base(size, p)}>
+    <path d="M8 10V7.4a4 4 0 0 1 8 0V10" stroke="currentColor" strokeWidth="2.2" />
+    <rect x="4.5" y="9.6" width="15" height="12" rx="1.8" fill="currentColor" />
+    <path d="M12 14.2v3" stroke="#262c52" strokeWidth="2.2" strokeLinecap="round" />
+  </svg>
+);
+
+export const GiftSmallIcon = ({ size = 18, ...p }: P) => (
+  <svg {...base(size, p)}>
+    <rect x="3" y="7.4" width="18" height="4.6" rx="1" fill="currentColor" />
+    <path d="M4.6 13.4h6.4V21H6.2c-.9 0-1.6-.7-1.6-1.6v-6ZM13 13.4h6.4v6c0 .9-.7 1.6-1.6 1.6H13v-7.6Z" fill="currentColor" />
+    <path
+      d="M12 7.2c-1-2.6-3.8-3.8-4.8-2.2-.8 1.3.6 2.3 4.8 2.2Zm0 0c1-2.6 3.8-3.8 4.8-2.2.8 1.3-.6 2.3-4.8 2.2Z"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+/* gear outline from Material Icons (Apache 2.0) */
+export const GearIcon = ({ size = 20, ...p }: P) => (
+  <svg {...base(size, p)}>
+    <path
+      fillRule="evenodd"
+      d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58ZM12 15.4a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8Z"
+      fill="currentColor"
+    />
+  </svg>
+);
+
+export const LogoutIcon = ({ size = 18, ...p }: P) => (
+  <svg {...base(size, p)}>
+    <path d="M10 3.5H6.2c-1 0-1.7.8-1.7 1.7v13.6c0 1 .8 1.7 1.7 1.7H10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    <path d="M10.5 12H20m0 0-3.6-3.6M20 12l-3.6 3.6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
