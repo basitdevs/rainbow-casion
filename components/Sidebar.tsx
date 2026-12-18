@@ -258,7 +258,7 @@ export default function Sidebar({ collapsed, mobileOpen, onToggle }: Props) {
 
           <Accordion icon={<OriginalsIcon size={22} />} title="Originals" open={open.originals} onToggle={() => toggle("originals")}>
             {originals.map((o) => (
-              <SubLink key={o.title} icon={<OriginalGlyph name={o.icon} size={20} />}>
+              <SubLink key={o.title} icon={o.icon ? <OriginalGlyph name={o.icon} size={20} /> : <OriginalsIcon size={20} />}>
                 {o.title}
               </SubLink>
             ))}

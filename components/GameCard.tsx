@@ -243,7 +243,7 @@ export function OriginalCard({ game, asStatic = false }: { game: Original; asSta
               "absolute inset-x-[2%] top-[1%] grid h-[62%] place-items-center drop-shadow-[0_3cqw_4cqw_rgb(0_0_0/0.32)] transition-transform duration-[450ms] ease-in-out [&>svg]:size-full [&>svg]:overflow-visible",
             )}
           >
-            <OriginalArt icon={game.icon} />
+            {game.icon && <OriginalArt icon={game.icon} />}
           </div>
           <div className="absolute inset-x-0 top-[74%] -translate-y-1/2 text-center text-[12.9cqw] leading-none font-extrabold tracking-[0.02em] uppercase text-shadow-[0_0.8cqw_2cqw_rgb(0_0_0/0.25)]">
             {game.title}

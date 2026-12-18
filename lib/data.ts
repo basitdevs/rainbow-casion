@@ -33,7 +33,8 @@ export type Game = {
 export type Original = {
   title: string;
   colors: [string, string];
-  icon: OriginalIcon;
+  /** Generated SVG art, used only when there is no `image` */
+  icon?: OriginalIcon;
   image?: string;
   /** Background photo under the generated title (used for operator-branded tables) */
   photo?: string;
@@ -52,18 +53,25 @@ export type OriginalIcon =
   | "mines"
   | "limbo";
 
+const originalImg = (slug: string) => `https://static.raincdn.com/cdn/max-w-3840/originals/${slug}-christmas.webp`;
+
 export const originals: Original[] = [
-  { title: "Cluster", colors: ["#f8466b", "#d7142f"], icon: "cluster" },
-  { title: "Baccarat", colors: ["#f2373a", "#c3121c"], icon: "cards" },
-  { title: "Coinflip", colors: ["#ffcf3a", "#f0a414"], icon: "coin" },
-  { title: "Roulette", colors: ["#f2373a", "#c3121c"], icon: "roulette" },
-  { title: "War", colors: ["#3aa4ff", "#1257e0"], icon: "war" },
-  { title: "Blackjack", colors: ["#b44dff", "#6c1fd6"], icon: "blackjack" },
-  { title: "Keno", colors: ["#a55bff", "#6a2fe6"], icon: "keno" },
-  { title: "Plinko", colors: ["#58b6ff", "#2a74e8"], icon: "plinko" },
-  { title: "Dice", colors: ["#ff7a2f", "#f04714"], icon: "dice" },
-  { title: "Mines", colors: ["#d0267a", "#e42e3c"], icon: "mines" },
-  { title: "Limbo", colors: ["#f6c072", "#eea84f"], icon: "limbo" },
+  { title: "Cluster", colors: ["#f8466b", "#d7142f"], icon: "cluster", image: originalImg("cluster") },
+  { title: "Baccarat", colors: ["#f2373a", "#c3121c"], icon: "cards", image: originalImg("baccarat") },
+  { title: "Coinflip", colors: ["#ffcf3a", "#f0a414"], icon: "coin", image: originalImg("coinflip") },
+  { title: "Roulette", colors: ["#f2373a", "#c3121c"], icon: "roulette", image: originalImg("roulette") },
+  { title: "War", colors: ["#3aa4ff", "#1257e0"], icon: "war", image: originalImg("war") },
+  { title: "Blackjack", colors: ["#b44dff", "#6c1fd6"], icon: "blackjack", image: originalImg("blackjack") },
+  { title: "Keno", colors: ["#a55bff", "#6a2fe6"], icon: "keno", image: originalImg("keno") },
+  { title: "Plinko", colors: ["#58b6ff", "#2a74e8"], icon: "plinko", image: originalImg("plinko") },
+  { title: "Dice", colors: ["#ff7a2f", "#f04714"], icon: "dice", image: originalImg("dice") },
+  { title: "Mines", colors: ["#d0267a", "#e42e3c"], icon: "mines", image: originalImg("mines") },
+  { title: "Moles", colors: ["#58b6ff", "#2a74e8"], image: originalImg("moles") },
+  { title: "Chicken Cross", colors: ["#ffcf3a", "#f0a414"], image: originalImg("chicken-cross") },
+  { title: "HiLo", colors: ["#b44dff", "#6c1fd6"], image: originalImg("hilo") },
+  { title: "Limbo", colors: ["#f6c072", "#eea84f"], icon: "limbo", image: originalImg("limbo") },
+  { title: "Tower", colors: ["#f2373a", "#c3121c"], image: originalImg("tower") },
+  { title: "Rock Paper Scissors", colors: ["#3aa4ff", "#1257e0"], image: originalImg("rock-paper-scissors") },
 ];
 
 /**

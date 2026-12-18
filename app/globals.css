@@ -85,7 +85,7 @@
   /* motion */
   --animate-twinkle: twinkle 2.8s ease-in-out infinite;
   --animate-live-pulse: live-pulse 1.6s ease-in-out infinite;
-  --animate-win-in: win-in 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+  --animate-win-in: win-in 0.35s cubic-bezier(0.4, 0, 0.2, 1) both;
   --animate-row-in: row-in 0.45s cubic-bezier(0.4, 0, 0.2, 1);
   --animate-bolt: bolt 3.2s infinite;
   --animate-fade-in: fade-in 0.2s cubic-bezier(0.4, 0, 0.2, 1);
