@@ -33,7 +33,7 @@ export default function LiveWins() {
         rank: ranks[Math.floor(Math.random() * ranks.length)],
       };
       setWins((prev) => [w, ...prev].slice(0, 24));
-    }, 1000);
+    }, 400);
     return () => clearInterval(id);
   }, []);
 
